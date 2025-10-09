@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, Github, Linkedin, Mail, Phone, MapPin, Download } from "lucide-react"
+import { useState } from "react"
+import { ArrowRight, Github, Linkedin, Mail, Phone, MapPin, Download, Eye } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { ProjectCard } from "@/components/project-card"
@@ -14,8 +15,70 @@ import { MouseFollower } from "@/components/mouse-follower"
 import { ScrollProgress } from "@/components/scroll-progress"
 import { SectionHeading } from "@/components/section-heading"
 import { GlassmorphicCard } from "@/components/glassmorphic-card"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 
 export default function Portfolio() {
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  const allProjects = [
+    {
+      title: "Bryan's CRM",
+      description: "A responsive and scalable CRM Module for USA client Bryan's real-estate business with lead management, user management, and AI-powered drips.",
+      tags: ["React.js", "Node.js", "Express.js", "MongoDB", "GraphQL", "Tailwind CSS"],
+      image: "/placeholder.svg?height=400&width=600",
+      demoUrl: "https://example.com",
+      repoUrl: "https://github.com"
+    },
+    {
+      title: "Efficient - Invoice",
+      description: "A comprehensive invoice management system with automated billing, client management, and financial reporting. Features include invoice generation, payment tracking, and analytics dashboard.",
+      tags: ["MongoDB", "Express.js", "React.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
+      image: "/placeholder.svg?height=400&width=600",
+      demoUrl: "https://example.com",
+      repoUrl: "https://github.com"
+    },
+    {
+      title: "Lobby-Network",
+      description: "AI-based recruitment portal for US-based client featuring intelligent job matching with user resume data and job preferences. Includes admin panel for job and user management with premium/freemium subscription model.",
+      tags: ["Node.js", "Express.js", "MongoDB", "Next.js", "React.js", "Tailwind CSS"],
+      image: "/placeholder.svg?height=400&width=600",
+      demoUrl: "https://example.com",
+      repoUrl: "https://github.com"
+    },
+    {
+      title: "Qgenyx",
+      description: "Pharma-based web application developed with Payload CMS for comprehensive content management. Features custom Payload CMS collections for managing all site data with a modern, responsive interface.",
+      tags: ["Node.js", "Express.js", "MongoDB", "Next.js", "React.js", "Tailwind CSS"],
+      image: "/placeholder.svg?height=400&width=600",
+      demoUrl: "https://example.com",
+      repoUrl: "https://github.com"
+    },
+    {
+      title: "E-Commerce Platform",
+      description: "Built a responsive and scalable e-commerce platform with admin panel, user authentication, and real-time status updates.",
+      tags: ["React.js", "Redux", "PHP", "Bootstrap", "REST APIs"],
+      image: "/placeholder.svg?height=400&width=600",
+      demoUrl: "https://example.com",
+      repoUrl: "https://github.com"
+    },
+    {
+      title: "Job Portal",
+      description: "Developed a user-friendly job portal with role-based authentication, job posting, candidate profiles, and application tracking.",
+      tags: ["React.js", "Redux", "Node.js", "Tailwind CSS", "RTK Query"],
+      image: "/placeholder.svg?height=400&width=600",
+      demoUrl: "https://example.com",
+      repoUrl: "https://github.com"
+    }
+  ]
+
+  const featuredProjects = allProjects.slice(0, 3)
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-900 to-black text-white overflow-hidden scroll-smooth">
       <MouseFollower />
@@ -61,13 +124,16 @@ export default function Portfolio() {
               <Button
                 variant="outline"
                 className="border-slate-700 text-emerald-500 hover:text-emerald-700 hover:border-slate-500 bg-transparent"
+                asChild
               >
-                <Download className="mr-2 h-4 w-4" />
-                Download Resume
+                <Link href="/dip-patel-resume.pdf" target="_blank" rel="noopener noreferrer">
+                  <Download className="mr-2 h-4 w-4" />
+                  Download Resume
+                </Link>
               </Button>
             </div>
             <div className="flex gap-4 pt-4">
-              <Link href="https://github.com/dippatel1436" target="_blank" rel="noopener noreferrer">
+              <Link href="https://github.com/Dip1435" target="_blank" rel="noopener noreferrer">
                 <Button
                   variant="ghost"
                   size="icon"
@@ -77,7 +143,7 @@ export default function Portfolio() {
                   <span className="sr-only">GitHub</span>
                 </Button>
               </Link>
-              <Link href="https://linkedin.com/in/dippatel1436" target="_blank" rel="noopener noreferrer">
+              <Link href="https://www.linkedin.com/in/patel-dip-bb825a1a1/" target="_blank" rel="noopener noreferrer">
                 <Button
                   variant="ghost"
                   size="icon"
@@ -183,9 +249,11 @@ export default function Portfolio() {
                 </div>
 
                 <div className="mt-8">
-                  <Button className="bg-slate-800 hover:bg-slate-700 text-white">
-                    <Download className="mr-2 h-4 w-4" />
-                    Download Resume
+                  <Button className="bg-slate-800 hover:bg-slate-700 text-white" asChild>
+                    <Link href="/dip-patel-resume.pdf" target="_blank" rel="noopener noreferrer">
+                      <Download className="mr-2 h-4 w-4" />
+                      Download Resume
+                    </Link>
                   </Button>
                 </div>
               </GlassmorphicCard>
@@ -234,46 +302,52 @@ export default function Portfolio() {
           <SectionHeading title="Featured Projects" subtitle="Some of my recent work" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-            <ProjectCard
-              title="Bryan's CRM"
-              description="A responsive and scalable CRM Module for USA client Bryan's real-estate business with lead management, user management, and AI-powered drips."
-              tags={["React.js", "Node.js", "Express.js", "MongoDB", "GraphQL", "Tailwind CSS"]}
-              image="/placeholder.svg?height=400&width=600"
-              demoUrl="https://example.com"
-              repoUrl="https://github.com"
-            />
-            <ProjectCard
-              title="Efficient - Invoice"
-              description="A comprehensive invoice management system with automated billing, client management, and financial reporting. Features include invoice generation, payment tracking, and analytics dashboard."
-              tags={["MongoDB", "Express.js", "React.js", "Node.js", "PostgreSQL", "Tailwind CSS"]}
-              image="/placeholder.svg?height=400&width=600"
-              demoUrl="https://example.com"
-              repoUrl="https://github.com"
-            />
-            <ProjectCard
-              title="Recruitment Portal"
-              description="A full-featured recruitment platform connecting employers with job seekers. Includes job posting, candidate screening, interview scheduling, and applicant tracking system."
-              tags={["MongoDB", "Express.js", "React.js", "Node.js", "Redux", "Bootstrap"]}
-              image="/placeholder.svg?height=400&width=600"
-              demoUrl="https://example.com"
-              repoUrl="https://github.com"
-            />
-            <ProjectCard
-              title="E-Commerce Platform"
-              description="Built a responsive and scalable e-commerce platform with admin panel, user authentication, and real-time status updates."
-              tags={["React.js", "Redux", "PHP", "Bootstrap", "REST APIs"]}
-              image="/placeholder.svg?height=400&width=600"
-              demoUrl="https://example.com"
-              repoUrl="https://github.com"
-            />
-            <ProjectCard
-              title="Job Portal"
-              description="Developed a user-friendly job portal with role-based authentication, job posting, candidate profiles, and application tracking."
-              tags={["React.js", "Redux", "Node.js", "Tailwind CSS", "RTK Query"]}
-              image="/placeholder.svg?height=400&width=600"
-              demoUrl="https://example.com"
-              repoUrl="https://github.com"
-            />
+            {featuredProjects.map((project, index) => (
+              <ProjectCard
+                key={index}
+                title={project.title}
+                description={project.description}
+                tags={project.tags}
+                image={project.image}
+                demoUrl={project.demoUrl}
+                repoUrl={project.repoUrl}
+              />
+            ))}
+          </div>
+
+          <div className="flex justify-center mt-12">
+            <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+              <DialogTrigger asChild>
+                <Button 
+                  variant="outline" 
+                  size="lg"
+                  className="bg-transparent border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 hover:bg-slate-800/50"
+                >
+                  <Eye className="mr-2 h-5 w-5" />
+                  View All Projects
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-slate-900 border-slate-700">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-bold text-white text-center">
+                    All Projects
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                  {allProjects.map((project, index) => (
+                    <ProjectCard
+                      key={index}
+                      title={project.title}
+                      description={project.description}
+                      tags={project.tags}
+                      image={project.image}
+                      demoUrl={project.demoUrl}
+                      repoUrl={project.repoUrl}
+                    />
+                  ))}
+                </div>
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
       </section>
@@ -341,7 +415,7 @@ export default function Portfolio() {
                   </div>
                   <div>
                     <div className="text-sm text-slate-500">LinkedIn</div>
-                    <div className="font-medium">linkedin.com/in/dippatel1436</div>
+                    <div className="font-medium">linkedin.com/in/patel-dip-bb825a1a1</div>
                   </div>
                 </div>
               </div>
@@ -371,7 +445,7 @@ export default function Portfolio() {
             <p className="text-sm text-slate-500 mt-2">© {new Date().getFullYear()} Dip Patel. All rights reserved.</p>
           </div>
           <div className="flex gap-4">
-            <Link href="https://github.com/dippatel1436" target="_blank" rel="noopener noreferrer">
+            <Link href="https://github.com/Dip1435" target="_blank" rel="noopener noreferrer">
               <Button
                 variant="ghost"
                 size="icon"
@@ -381,7 +455,7 @@ export default function Portfolio() {
                 <span className="sr-only">GitHub</span>
               </Button>
             </Link>
-            <Link href="https://linkedin.com/in/dippatel1436" target="_blank" rel="noopener noreferrer">
+            <Link href="https://www.linkedin.com/in/patel-dip-bb825a1a1/" target="_blank" rel="noopener noreferrer">
               <Button
                 variant="ghost"
                 size="icon"

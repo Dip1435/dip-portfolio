@@ -87,8 +87,11 @@ export function FloatingNav() {
               <Button
                 size="sm"
                 className="ml-2 bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-blue-500 hover:to-emerald-500 border-0"
+                asChild
               >
-                Resume
+                <Link href="/dip-patel-resume.pdf" target="_blank" rel="noopener noreferrer">
+                  Resume
+                </Link>
               </Button>
             </div>
           )}
@@ -116,8 +119,10 @@ export function FloatingNav() {
                 {item.name}
               </button>
             ))}
-            <Button className="mt-6 bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-blue-500 hover:to-emerald-500 border-0">
-              Resume
+            <Button className="mt-6 bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-blue-500 hover:to-emerald-500 border-0" asChild>
+              <Link href="/dip-patel-resume.pdf" target="_blank" rel="noopener noreferrer">
+                Resume
+              </Link>
             </Button>
           </div>
         </motion.div>
